@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/((?!css/|js/|$).*)", "destination": "/", "permanent": false }
+  ]
+}
