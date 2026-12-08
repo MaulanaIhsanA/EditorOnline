@@ -5,6 +5,7 @@ Edit foto otomatis di browser. Foto tidak diunggah ke server.
 - index.html: tampilan
 - css/style.css: gaya
 - js/app.js: galeri dan editor
+- js/meta.js: tanggal, kamera, lokasi dari EXIF
 - js/filters.js: preset dan koreksi warna
 - js/ai.js: hapus background (Transformers.js + MODNet)
 - vercel.json: alamat lain diarahkan ke halaman utama

@@ -16,6 +16,7 @@
 </header>
 <main>
   <div id="empty">
+    <div class="mascot" aria-hidden="true">📸</div>
     <h2>Taruh fotomu di sini</h2>
     <p>Klik “Tambah foto” atau seret file ke halaman ini. Foto diproses di perangkatmu dan tidak diunggah.</p>
   </div>
@@ -25,8 +26,12 @@
 <dialog id="editor" aria-label="Edit foto">
   <div class="stage"><canvas id="view"></canvas></div>
   <div class="panel">
+  <p><span id="info"></span> <a id="map" target="_blank" rel="noopener noreferrer" hidden>Lihat di peta</a></p>
   <p id="status" role="status"></p>
+  <p class="hint">Tahan foto untuk lihat aslinya</p>
+  <div class="row" id="tabs"></div>
   <div class="row" id="presets"></div>
+  <div id="sliders" hidden>
   <label>Terang <input type="range" id="b" min="50" max="150"></label>
   <label>Kontras <input type="range" id="c" min="50" max="150"></label>
   <label>Saturasi <input type="range" id="s" min="0" max="200"></label>
@@ -34,7 +39,10 @@
   <label>Pudar <input type="range" id="fade" min="0" max="60"></label>
   <label>Grain <input type="range" id="grain" min="0" max="80"></label>
   <label>Vignette <input type="range" id="vig" min="0" max="80"></label>
-  <div class="row" style="margin:14px 0 0">
+  <label>Bayangan <input type="range" id="shadow" min="-60" max="60"></label>
+  <label>Highlight <input type="range" id="high" min="-60" max="60"></label>
+  </div>
+  <div class="row actions">
     <button class="primary" id="save">Unduh foto</button>
     <button id="bg">Hapus background</button>
     <button id="all">Terapkan ke semua</button>
