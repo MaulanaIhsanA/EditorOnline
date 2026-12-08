@@ -20,3 +20,28 @@ dialog::backdrop{background:#000a}
 .on{background:var(--fg);color:var(--bg)}
 label{display:grid;grid-template-columns:90px 1fr;align-items:center}
 input[type=range]{accent-color:var(--accent);width:100%}
+
+/* Tata letak galeri dan editor */
+header{padding:14px 24px}
+h1{color:var(--accent);letter-spacing:-.02em}
+#search{flex:1;min-width:0;font:inherit;color:inherit;background:var(--soft);border:0;border-radius:999px;padding:12px 20px}
+header .btn{white-space:nowrap}
+#grid{columns:236px;column-gap:16px}
+.pin{position:relative;background:var(--soft);cursor:zoom-in}
+.pin[hidden]{display:none}
+.pin::after{content:"Edit";position:absolute;top:10px;right:10px;padding:10px 16px;line-height:1;border-radius:999px;background:var(--accent);color:var(--bg);opacity:0}
+.pin:hover::after,.pin:focus-visible::after{opacity:1}
+.pin:hover canvas{filter:brightness(.8)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;width:min(1100px,96vw);border-radius:32px;overflow:auto}
+.stage{display:grid;place-items:center;background:var(--soft);border-radius:20px;padding:12px;align-self:start}
+#view{max-height:80vh;margin:0}
+#presets{flex-wrap:nowrap;overflow-x:auto;padding:4px}
+#presets button{flex:0 0 88px;padding:4px;border-radius:14px;font-size:12px}
+#presets canvas{display:block;width:80px;height:80px;object-fit:cover;border-radius:10px;margin-bottom:4px}
+@media (max-width:720px){
+  header h1{display:none}
+  #grid{columns:2;column-gap:10px}
+  main{padding:8px 10px 40px}
+  dialog[open]{grid-template-columns:minmax(0,1fr)}
+  #view{max-height:45vh}
+}

@@ -14,6 +14,7 @@ async function add(files) {
       const pin = document.createElement('button');
       pin.className = 'pin';
       pin.setAttribute('aria-label', 'Edit ' + f.name);
+      pin.dataset.name = f.name.toLowerCase();
       p.thumb = document.createElement('canvas');
       pin.append(p.thumb);
       pin.onclick = () => open(p);
@@ -28,22 +29,32 @@ async function add(files) {
 
 function sync() {
   $('bg').textContent = current.original ? 'Kembalikan background' : 'Hapus background';
-  for (const k of ['b','c','s']) $(k).value = current.set[k];
+  for (const k of ['b','c','s','warm','fade','grain','vig']) $(k).value = current.set[k];
   for (const el of $('presets').children) {
-    const v = PRESETS[el.textContent];
+    const v = PRESETS[el.dataset.name];
     el.classList.toggle('on', Object.keys(v).every(k => v[k] === current.set[k]));
   }
 }
 function update() { render(current, $('view'), 1200); render(current, current.thumb, 500); sync(); }
-function open(p) { current = p; $('status').textContent = ''; update(); $('editor').showModal(); }
+function previews() {
+  const small = document.createElement('canvas');
+  const k = 160 / Math.max(current.img.width, current.img.height);
+  small.width = Math.max(1, current.img.width * k);
+  small.height = Math.max(1, current.img.height * k);
+  small.getContext('2d').drawImage(current.img, 0, 0, small.width, small.height);
+  for (const el of $('presets').children)
+    render({img: small, set: PRESETS[el.dataset.name]}, el.firstChild, 160);
+}
+function open(p) { current = p; previews(); $('status').textContent = ''; update(); $('editor').showModal(); }
 
 for (const name in PRESETS) {
   const el = document.createElement('button');
-  el.textContent = name;
+  el.dataset.name = name;
+  el.append(document.createElement('canvas'), name);
   el.onclick = () => { current.set = {...PRESETS[name]}; update(); };
   $('presets').append(el);
 }
-for (const k of ['b','c','s'])
+for (const k of ['b','c','s','warm','fade','grain','vig'])
   $(k).onchange = e => { current.set[k] = +e.target.value; update(); };
 
 $('all').onclick = () => {
@@ -95,4 +106,9 @@ $('bg').onclick = async () => {
   } finally {
     $('bg').disabled = false;
   }
+};
+
+$('search').oninput = e => {
+  const q = e.target.value.toLowerCase();
+  for (const pin of $('grid').children) pin.hidden = !pin.dataset.name.includes(q);
 };

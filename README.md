@@ -15,3 +15,6 @@ Jangan buka index.html dengan klik dua kali, modul JS butuh server.
 
 ## Deploy
     npx vercel --prod
+
+## Filter
+Preset ada di js/filters.js, bisa diubah angkanya.
