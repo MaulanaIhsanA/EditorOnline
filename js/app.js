@@ -10,7 +10,7 @@ async function add(files) {
   for (const f of files) {
     try {
       const img = await createImageBitmap(f);
-      const p = {img, name: f.name.replace(/\.\w+$/, ''), set: {...PRESETS['Asli']}};
+      const p = {img, date: f.lastModified, name: f.name.replace(/\.\w+$/, ''), set: {...PRESETS['Asli']}};
       const pin = document.createElement('button');
       pin.className = 'pin';
       pin.setAttribute('aria-label', 'Edit ' + f.name);
@@ -18,7 +18,7 @@ async function add(files) {
       p.thumb = document.createElement('canvas');
       pin.append(p.thumb);
       pin.onclick = () => open(p);
-      render(p, p.thumb, 500);
+      render(p, p.thumb, 900);
       photos.push(p);
       $('grid').append(pin);
       $('empty').hidden = true;
@@ -35,7 +35,7 @@ function sync() {
     el.classList.toggle('on', Object.keys(v).every(k => v[k] === current.set[k]));
   }
 }
-function update() { render(current, $('view'), 1200); render(current, current.thumb, 500); sync(); }
+function update() { render(current, $('view'), 2400); render(current, current.thumb, 900); sync(); }
 function previews() {
   const small = document.createElement('canvas');
   const k = 160 / Math.max(current.img.width, current.img.height);
@@ -58,7 +58,7 @@ for (const k of ['b','c','s','warm','fade','grain','vig'])
   $(k).onchange = e => { current.set[k] = +e.target.value; update(); };
 
 $('all').onclick = () => {
-  for (const p of photos) { p.set = {...current.set}; render(p, p.thumb, 500); }
+  for (const p of photos) { p.set = {...current.set}; render(p, p.thumb, 900); }
   $('all').textContent = 'Sudah diterapkan';
   setTimeout(() => $('all').textContent = 'Terapkan ke semua', 1500);
 };
@@ -66,14 +66,16 @@ $('save').onclick = () => {
   const out = document.createElement('canvas');
   const name = current.name;
   const cut = Boolean(current.original);
-  render(current, out, 4096);
+  const { width, height } = current.img;
+  const safe = Math.sqrt(16e6 / (width * height));
+  render(current, out, Math.max(width, height) * Math.min(1, safe));
   out.toBlob(blob => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name + (cut ? '-edit.png' : '-edit.jpg');
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }, cut ? 'image/png' : 'image/jpeg', .92);
+  }, cut ? 'image/png' : 'image/jpeg', .97);
 };
 $('close').onclick = () => $('editor').close();
 $('file').onchange = e => { add([...e.target.files]); e.target.value = ''; };
@@ -98,7 +100,7 @@ $('bg').onclick = async () => {
     const result = await removeBackground(p.img);
     p.original = p.img;
     p.img = result;
-    render(p, p.thumb, 500);
+    render(p, p.thumb, 900);
     if (current === p) { update(); $('status').textContent = ''; }
   } catch (e) {
     console.error(e);
