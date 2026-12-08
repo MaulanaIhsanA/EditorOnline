@@ -22,7 +22,7 @@ async function add(files) {
       photos.push(p);
       $('grid').append(pin);
       $('empty').hidden = true;
-    } catch { failed++; }
+    } catch (e) { console.error(e); failed++; }
   }
   if (failed) alert(failed + ' file tidak bisa dibuka. Coba format JPG, PNG, atau WebP.');
 }

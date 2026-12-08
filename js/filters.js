@@ -20,6 +20,7 @@ export function render(p, canvas, maxSide) {
   const k = Math.min(1, maxSide / Math.max(p.img.width, p.img.height));
   const w = canvas.width = Math.max(1, Math.round(p.img.width * k));
   const h = canvas.height = Math.max(1, Math.round(p.img.height * k));
+  const {b, c, s, auto, warm, fade, grain, vig, green, curve, red, sharp, bloom, stamp} = p.set;
   const ctx = canvas.getContext('2d', {willReadFrequently:true});
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(p.img, 0, 0, w, h);
@@ -36,7 +37,6 @@ export function render(p, canvas, maxSide) {
     ctx.restore();
   }
   const data = ctx.getImageData(0, 0, w, h), d = data.data;
-  const {b, c, s, auto, warm, fade, grain, vig, green, curve, red, sharp, bloom, stamp} = p.set;
   let lo = 0, range = 255;
   if (auto) {
     // Auto level: regangkan rentang terang-gelap, abaikan 0,5% ekstrem
